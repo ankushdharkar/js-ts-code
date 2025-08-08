@@ -1,16 +1,25 @@
 // Refactor this code
 
-function getURL(dev = false, tasks = {}) {
+function generateURL(dev = false, tasks = {}) {
     let url = dev
         ? `/tasks?status=ACTIVE&dev=true&size=20`
         : '/tasks';
 
+    const params = [];
+
     if (tasks.nextTasks) {
-        url += '?hasNext=true';
+        params.push('hasNext=true');
     }
 
     if (tasks.prevTasks) {
-        url = '/tasks?hasPrev=true';
+        params.push('hasPrev=true');
     }
+
+    if (params.length) {
+        url += url.includes('?') ? '&' : '?';
+        url += params.join('&');
+    }
+
     return { url };
 }
+
