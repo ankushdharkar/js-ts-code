@@ -5,8 +5,8 @@ function getURL(dev = false, tasks = {}) {
     const params = new URLSearchParams()
 
     if (tasks.nextTasks) {
-        params.set('Status',"ACTIVE")
-        params.set('dev',"True")
+        params.set('status',"ACTIVE")
+        params.set('dev',"true")
         params.set('size',"20")
     }
 
