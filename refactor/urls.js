@@ -1,16 +1,18 @@
 // Refactor this code
-
+const BASE_URL = "/tasks";
 function getURL(dev = false, tasks = {}) {
-    let url = dev
-        ? `/tasks?status=ACTIVE&dev=true&size=20`
-        : '/tasks';
-
-    if (tasks.nextTasks) {
-        url += '?hasNext=true';
-    }
-
-    if (tasks.prevTasks) {
-        url = '/tasks?hasPrev=true';
-    }
-    return { url };
+  const params = new URLSearchParams();
+  if (dev) {
+    params.set("status", "ACTIVE");
+    params.set("dev", "true");
+    params.set("size", "20");
+  }
+  if (tasks.nextTasks) {
+    params.set("hasNext", "true");
+  }
+  if (tasks.prevTasks) {
+    params.set("hasPrev", "true");
+  }
+  const url = params.toString() ? `${BASE_URL}?${params.toString()}` : BASE_URL;
+  return { url };
 }
