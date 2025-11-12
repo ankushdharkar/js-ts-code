@@ -10,11 +10,11 @@ function getURL(dev = false, tasks = {}) {
     params.set("size", "20");
   }
 
-  if (tasks.nextTasks && !tasks.prevTasks) {
+  if (tasks.nextTasks) {
     params.set("hasNext", "true");
   }
 
-  if (tasks.prevTasks && !tasks.nextTasks) {
+  if (tasks.prevTasks) {
     params.set("hasPrev", "true");
   }
   const query = params.toString();
@@ -22,3 +22,6 @@ function getURL(dev = false, tasks = {}) {
 
   return { url };
 }
+
+let result = getURL(true, { nextTasks: false, prevTasks: true });
+console.log(result);
